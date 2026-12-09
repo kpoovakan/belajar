@@ -75,5 +75,27 @@ button {
 button:hover {
     cursor: pointer;
     background-color: transparent;
-    color: var(--colorForeground);
+    color: var(--kuning);
+    border-color: var(--kuning);
+}
+.unit {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    width: max(70vw, 371px);
+    margin: 0 auto;
+}
+.unit button {
+    text-align: left;
+}
+.unitCollapsed {
+    width: max(70vw, 371px);
+    margin: 0 auto;
+}
+.unitCollapsed summary {
+    margin: 13px 0px;
+}
+.unitCollapsed summary:hover {
+    cursor: pointer;
+    color: var(--kuning);
 }
