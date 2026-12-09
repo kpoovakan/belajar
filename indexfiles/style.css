@@ -1,4 +1,13 @@
 @charset "UTF-8";
+:root {
+    --putih: #ffffff;
+    --merah: #982727;
+    --cokelat: #744d26;
+    --hijau: #5e5d2d;
+    --kuning: #f2be00;
+    --colorForeground: var(--merah);
+    --colorBackground: var(--putih);
+}
 @font-face {
     font-family: "GenSen Regular";
     src: url("gensenmedium.otf") format("opentype");
@@ -16,4 +25,39 @@
     src: url("gensenbold.otf") format("opentype");
     font-weight: normal;
     font-style: normal;
+}
+body {
+    font-family: "GenSen Regular";
+    margin: 0;
+    padding: 13px;
+    box-sizing: border-box;
+    width: 100vw;
+    background-color: var(--colorBackground);
+    color: var(--colorForeground);
+    font-size: 19px;
+}
+h1 {
+    width: 100%;
+    margin: 13px 0;
+    text-align: center;
+    color: var(--colorForeground);
+    font-weight: 700;
+    font-size: 31px;
+}
+h3 {
+    color: var(--colorForeground);
+    width: 100%;
+    margin: 13px 0;
+    text-align: center;
+    font-weight: normal;
+    font-size: 19px;
+}
+h4 {
+    color: var(--colorForeground);
+    width: 100%;
+    margin: 13px 0;
+    text-align: center;
+    font-weight: normal;
+    font-style: italic;
+    font-size: 17px;
 }
