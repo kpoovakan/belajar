@@ -43,6 +43,15 @@ h1 {
     color: var(--colorForeground);
     font-weight: 700;
     font-size: 31px;
+    a:link, a:visited {
+        color: var(--colorForeground);
+        text-decoration: none;
+    }
+    a:hover {
+        cursor: pointer;
+        text-decoration: underline;
+        color: var(--kuning);
+    }
 }
 h3 {
     color: var(--colorForeground);
