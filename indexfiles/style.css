@@ -61,3 +61,19 @@ h4 {
     font-style: italic;
     font-size: 17px;
 }
+button {
+    outline: none;
+    border-radius: 12px;
+    border: 3px solid var(--colorForeground);
+    box-sizing: border-box;
+    padding: 13px 31px;
+    background-color: var(--colorForeground);
+    color: var(--colorBackground);
+    font-family: "GenSen Regular";
+    font-size: 19px;
+}
+button:hover {
+    cursor: pointer;
+    background-color: transparent;
+    color: var(--colorForeground);
+}
