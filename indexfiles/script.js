@@ -7,3 +7,7 @@ if (isDarkMode) {
     root.style.setProperty("--colorForeground", "var(--putih)");
     root.style.setProperty("--colorBackground", "var(--merah)");
 }
+
+function lesson(number) {
+    window.location.href = `lesson/${String(number)}.html`;
+}
