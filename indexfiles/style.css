@@ -99,3 +99,13 @@ button:hover {
     cursor: pointer;
     color: var(--kuning);
 }
+noscript {
+    position: fixed;
+    margin: 0;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    padding: 13px;
+    background-color: var(--colorBackground);
+}
