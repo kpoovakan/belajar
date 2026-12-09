@@ -118,3 +118,13 @@ noscript {
     padding: 13px;
     background-color: var(--colorBackground);
 }
+table {
+    border-collapse: collapse;
+    border-radius: 12px;
+    width: max(70vw, 371px);
+    margin: 0 auto;
+}
+th, td {
+    border: 2px solid var(--colorForeground);
+    padding: 13px;
+}
