@@ -32,18 +32,46 @@ function randomizeBubbles() {
     // randomize location
     b1.style.top = `${String(randomNumber(13, 70))}%`;
     b1.style.left = `${String(randomNumber(3, 80))}%`;
+    for (let i = 0; doNotTouch(b1);) {
+        b1.style.top = `${String(randomNumber(13, 70))}%`;
+        b1.style.left = `${String(randomNumber(3, 80))}%`;
+    }
     b2.style.top = `${String(randomNumber(13, 70))}%`;
     b2.style.left = `${String(randomNumber(3, 80))}%`;
+    for (let i = 0; doNotTouch(b2);) {
+        b2.style.top = `${String(randomNumber(13, 70))}%`;
+        b2.style.left = `${String(randomNumber(3, 80))}%`;
+    }
     b3.style.top = `${String(randomNumber(13, 70))}%`;
     b3.style.left = `${String(randomNumber(3, 80))}%`;
+    for (let i = 0; doNotTouch(b3);) {
+        b3.style.top = `${String(randomNumber(13, 70))}%`;
+        b3.style.left = `${String(randomNumber(3, 80))}%`;
+    }
     b4.style.top = `${String(randomNumber(13, 70))}%`;
     b4.style.left = `${String(randomNumber(3, 80))}%`;
+    for (let i = 0; doNotTouch(b4);) {
+        b4.style.top = `${String(randomNumber(13, 70))}%`;
+        b4.style.left = `${String(randomNumber(3, 80))}%`;
+    }
     b5.style.top = `${String(randomNumber(13, 70))}%`;
     b5.style.left = `${String(randomNumber(3, 80))}%`;
+    for (let i = 0; doNotTouch(b5);) {
+        b5.style.top = `${String(randomNumber(13, 70))}%`;
+        b5.style.left = `${String(randomNumber(3, 80))}%`;
+    }
     b6.style.top = `${String(randomNumber(13, 70))}%`;
     b6.style.left = `${String(randomNumber(3, 80))}%`;
+    for (let i = 0; doNotTouch(b6);) {
+        b6.style.top = `${String(randomNumber(13, 70))}%`;
+        b6.style.left = `${String(randomNumber(3, 80))}%`;
+    }
     b7.style.top = `${String(randomNumber(13, 70))}%`;
     b7.style.left = `${String(randomNumber(3, 80))}%`;
+    for (let i = 0; doNotTouch(b7);) {
+        b7.style.top = `${String(randomNumber(13, 70))}%`;
+        b7.style.left = `${String(randomNumber(3, 80))}%`;
+    }
     // randomize word
     var random = randomNumber(0, sources.length);
     b1.setAttribute("src", sources[random]);
@@ -65,4 +93,27 @@ function randomNumber(min, max) {
     min = Math.ceil(min);
     max = Math.floor(max);
     return Math.floor(Math.random() * max) + min;
+}
+
+function isTouching(fixed, target) {
+    const rectFixed = fixed.getBoundingClientRect();
+    const rectTarget = target.getBoundingClientRect();
+    const isSeparate = (
+        rectFixed.right <= rectTarget.left ||
+        rectFixed.left >= rectTarget.right ||
+        rectFixed.bottom <= rectTarget.top ||
+        rectFixed.top >= rectTarget.bottom
+    );
+    return !isSeparate;
+}
+
+function doNotTouch(current) {
+    if (current == b1) return (isTouching(current, b2) || isTouching(current, b3) || isTouching(current, b4) || isTouching(current, b5) || isTouching(current, b6) || isTouching(current, b7));
+    if (current == b2) return (isTouching(current, b1) || isTouching(current, b3) || isTouching(current, b4) || isTouching(current, b5) || isTouching(current, b6) || isTouching(current, b7));
+    if (current == b3) return (isTouching(current, b1) || isTouching(current, b2) || isTouching(current, b4) || isTouching(current, b5) || isTouching(current, b6) || isTouching(current, b7));
+    if (current == b4) return (isTouching(current, b1) || isTouching(current, b2) || isTouching(current, b3) || isTouching(current, b5) || isTouching(current, b6) || isTouching(current, b7));
+    if (current == b5) return (isTouching(current, b1) || isTouching(current, b2) || isTouching(current, b3) || isTouching(current, b4) || isTouching(current, b6) || isTouching(current, b7));
+    if (current == b6) return (isTouching(current, b1) || isTouching(current, b2) || isTouching(current, b3) || isTouching(current, b4) || isTouching(current, b5) || isTouching(current, b7));
+    if (current == b7) return (isTouching(current, b1) || isTouching(current, b2) || isTouching(current, b3) || isTouching(current, b4) || isTouching(current, b5) || isTouching(current, b6));
+    // return (isTouching(current, b1) || isTouching(current, b2) || isTouching(current, b3) || isTouching(current, b4) || isTouching(current, b5) || isTouching(current, b6) || isTouching(current, b7));
 }
