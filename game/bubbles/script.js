@@ -13,7 +13,7 @@ var b6 = document.getElementById("bubble6");
 var b7 = document.getElementById("bubble7");
 var word = document.getElementById("word");
 var scoreElement = document.getElementById("score");
-var score = 0;
+globalThis.score = 0;
 
 const sources = [
     "aku.png",
@@ -127,8 +127,8 @@ function randomizeBubbles() {
     var random = randomNumber(0, sources.length);
     b7.setAttribute("src", sources[random]);
     // show new word
-    var thisWord = randomNumber(0, wordsArray.length);
-    var thisWord = wordsArray[thisWord];
+    globalThis.thisWord = randomNumber(0, wordsArray.length);
+    globalThis.thisWord = wordsArray[thisWord];
     word.textContent = thisWord;
 }
 
@@ -162,5 +162,24 @@ function doNotTouch(current) {
 }
 
 function clicked(thisElement) {
-    //
+    var answers = words[globalThis.thisWord];
+    var thisSource = thisElement.getAttribute("src");
+    if (answers.includes(thisSource)) {
+        audio(1);
+        globalThis.score = globalThis.score + 1;
+    } else {
+        audio(0);
+        globalThis.score = globalThis.score - 1;
+    }
+    scoreElement.textContent = globalThis.score;
+    thisElement.style.top = "371%";
+    thisElement.style.left = "371%";
+}
+
+function audio(toPlay) { // in the parameter, 0 is for incorrect, 1 is for correct, and 2 is for ascending
+    if (toPlay == true) toPlay = "correct.mp3";
+    if (toPlay == false) toPlay = "incorrect.mp3";
+    if (toPlay == 2) toPlay = "ascend.wav";
+    const audio = new Audio(`../audio/${toPlay}`);
+    audio.play();
 }
