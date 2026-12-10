@@ -8,9 +8,39 @@
         <script src="../../indexfiles/script.js" defer></script>
         <script src="script.js" defer></script>
         <style>
+            body {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: auto;
+                height: auto;
+                display: block;
+            }
+            .container {
+                position: relative;
+            }
+            #word {
+                position: absolute;
+                top: 13px;
+                left: 13px;
+            }
+            #score {
+                position: absolute;
+                top: 13px;
+                right: 13px;
+            }
         </style>
     </head>
     <body>
         <h1><a href="../../">belajar</a></h1>
+        <div class="container">
+            <img src="bg.png" height="100%" style="display: block;" />
+            <p style="width: 100%; display: block; color: var(--cokelat);">
+                <span id="word">loading</span>
+                <span id="score">0</span>
+            </p>
+        </div>
+        <p style="width: 100%; text-align: center;">pop all bubbles that match the word at the top!</p>
     </body>
 </html>
