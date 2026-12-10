@@ -27,6 +27,45 @@ const sources = [
     "saya.png",
 ];
 
+const words = {
+    me:[
+        "aku.png",
+        "saya.png",
+    ],
+    i:[
+        "aku.png",
+        "saya.png",
+    ],
+    you:[
+        "kamu.png",
+        "anda.png",
+    ],
+    he:[
+        "dia.png",
+        "ia.png",
+    ],
+    she:[
+        "dia.png",
+        "ia.png",
+    ],
+    it:[
+        "dia.png",
+        "ia.png",
+    ],
+    we:[
+        "kami.png",
+        "kita.png",
+    ],
+    us:[
+        "kami.png",
+        "kita.png",
+    ],
+    they:[
+        "mereka.png",
+    ],
+};
+const wordsArray = Object.keys(words);
+
 // bubbles can be 13-70 percent from top, and 3-80 percent from left
 function randomizeBubbles() {
     // randomize location
@@ -72,7 +111,7 @@ function randomizeBubbles() {
         b7.style.top = `${String(randomNumber(13, 70))}%`;
         b7.style.left = `${String(randomNumber(3, 80))}%`;
     }
-    // randomize word
+    // randomize word on bubbles
     var random = randomNumber(0, sources.length);
     b1.setAttribute("src", sources[random]);
     var random = randomNumber(0, sources.length);
@@ -87,6 +126,10 @@ function randomizeBubbles() {
     b6.setAttribute("src", sources[random]);
     var random = randomNumber(0, sources.length);
     b7.setAttribute("src", sources[random]);
+    // show new word
+    var thisWord = randomNumber(0, wordsArray.length);
+    var thisWord = wordsArray[thisWord];
+    word.textContent = thisWord;
 }
 
 function randomNumber(min, max) {
@@ -116,4 +159,8 @@ function doNotTouch(current) {
     if (current == b6) return (isTouching(current, b1) || isTouching(current, b2) || isTouching(current, b3) || isTouching(current, b4) || isTouching(current, b5) || isTouching(current, b7));
     if (current == b7) return (isTouching(current, b1) || isTouching(current, b2) || isTouching(current, b3) || isTouching(current, b4) || isTouching(current, b5) || isTouching(current, b6));
     // return (isTouching(current, b1) || isTouching(current, b2) || isTouching(current, b3) || isTouching(current, b4) || isTouching(current, b5) || isTouching(current, b6) || isTouching(current, b7));
+}
+
+function clicked(thisElement) {
+    //
 }

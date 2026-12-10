@@ -24,6 +24,7 @@
                 position: absolute;
                 top: 13px;
                 left: 13px;
+                font-family: "GenSen Bold";
             }
             #score {
                 position: absolute;
@@ -42,17 +43,17 @@
         <h1><a href="../../">belajar</a></h1>
         <div class="container">
             <img src="bg.png" height="100%" style="display: block;" />
-            <p style="width: 100%; display: block; color: var(--cokelat);">
-                <span id="word">loading</span>
+            <p style="width: 100%; display: block; color: var(--cokelat); font-size: 31px;">
+                <span id="word"></span>
                 <span id="score">0</span>
             </p>
-            <img src="aku.png" id="bubble1" />
-            <img src="aku.png" id="bubble2" />
-            <img src="aku.png" id="bubble3" />
-            <img src="aku.png" id="bubble4" />
-            <img src="aku.png" id="bubble5" />
-            <img src="aku.png" id="bubble6" />
-            <img src="aku.png" id="bubble7" />
+            <img src="aku.png" id="bubble1" onclick="clicked(this)" />
+            <img src="aku.png" id="bubble2" onclick="clicked(this)" />
+            <img src="aku.png" id="bubble3" onclick="clicked(this)" />
+            <img src="aku.png" id="bubble4" onclick="clicked(this)" />
+            <img src="aku.png" id="bubble5" onclick="clicked(this)" />
+            <img src="aku.png" id="bubble6" onclick="clicked(this)" />
+            <img src="aku.png" id="bubble7" onclick="clicked(this)" />
         </div>
         <p style="width: 100%; text-align: center;">pop all bubbles that match the word at the top!</p>
     </body>
