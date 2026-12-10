@@ -36,6 +36,14 @@ body {
     color: var(--colorForeground);
     font-size: 19px;
 }
+a:link, a:visited {
+    color: var(--kuning);
+    text-decoration: none;
+}
+a:hover {
+    cursor: pointer;
+    text-decoration: underline;
+}
 h1 {
     width: 100%;
     margin: 13px 0;
