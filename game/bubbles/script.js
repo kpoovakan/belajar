@@ -14,7 +14,6 @@ var b7 = document.getElementById("bubble7");
 var word = document.getElementById("word");
 var scoreElement = document.getElementById("score");
 globalThis.score = 0;
-
 const sources = [
     "aku.png",
     "anda.png",
@@ -26,7 +25,6 @@ const sources = [
     "mereka.png",
     "saya.png",
 ];
-
 const words = {
     me:[
         "aku.png",
@@ -65,6 +63,7 @@ const words = {
     ],
 };
 const wordsArray = Object.keys(words);
+globalThis.inPlay = [];
 
 // bubbles can be 13-70 percent from top, and 3-80 percent from left
 function randomizeBubbles() {
@@ -112,20 +111,28 @@ function randomizeBubbles() {
         b7.style.left = `${String(randomNumber(3, 80))}%`;
     }
     // randomize word on bubbles
+    globalThis.inPlay = [];
     var random = randomNumber(0, sources.length);
     b1.setAttribute("src", sources[random]);
+    inPlay.push(b1.getAttribute("src"));
     var random = randomNumber(0, sources.length);
     b2.setAttribute("src", sources[random]);
+    inPlay.push(b2.getAttribute("src"));
     var random = randomNumber(0, sources.length);
     b3.setAttribute("src", sources[random]);
+    inPlay.push(b3.getAttribute("src"));
     var random = randomNumber(0, sources.length);
     b4.setAttribute("src", sources[random]);
+    inPlay.push(b4.getAttribute("src"));
     var random = randomNumber(0, sources.length);
     b5.setAttribute("src", sources[random]);
+    inPlay.push(b5.getAttribute("src"));
     var random = randomNumber(0, sources.length);
     b6.setAttribute("src", sources[random]);
+    inPlay.push(b6.getAttribute("src"));
     var random = randomNumber(0, sources.length);
     b7.setAttribute("src", sources[random]);
+    inPlay.push(b7.getAttribute("src"));
     // show new word
     globalThis.thisWord = randomNumber(0, wordsArray.length);
     globalThis.thisWord = wordsArray[thisWord];
@@ -162,6 +169,7 @@ function doNotTouch(current) {
 }
 
 function clicked(thisElement) {
+    // check if correct and update score + play audio
     var answers = words[globalThis.thisWord];
     var thisSource = thisElement.getAttribute("src");
     if (answers.includes(thisSource)) {
@@ -174,6 +182,21 @@ function clicked(thisElement) {
     scoreElement.textContent = globalThis.score;
     thisElement.style.top = "371%";
     thisElement.style.left = "371%";
+    /*
+    // remove item from list and check if completed
+    const thisIndex = inPlay.indexOf(thisSource);
+    inPlay.splice(thisIndex, 1);
+    //console.log(inPlay);
+    //console.log(answers);
+    var noneLeft = 0;
+    for (let i = 0; i < answers.length; i++) { // repeat for each item in answers
+        var cur = answers[i];
+        //console.log(cur);
+        if (inPlay.includes(cur)) noneLeft++;
+        //console.log(inPlay);
+    }
+    if (noneLeft == 2) console.log("none left");
+    */
 }
 
 function audio(toPlay) { // in the parameter, 0 is for incorrect, 1 is for correct, and 2 is for ascending
