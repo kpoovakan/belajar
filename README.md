@@ -1,4 +1,4 @@
-# belajar
+<img src="indexfiles/banner.png" width="100%" alt="decorative banner" />
 Praktik kata-kata dasar untuk belajar berbahasa Indonesia
 
 ### apa yang ini?? (what is this??)
